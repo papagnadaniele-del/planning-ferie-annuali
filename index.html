@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano Ferie Annuale</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-title">
+      <h1>Prospetto Piano Ferie</h1>
+      <span class="subtitle">Click singolo: inserisci <strong>F</strong> &bull; Doppio click: rimuovi &bull; Click sul nome: modifica</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="control-group">
+        <label for="year-select">Anno:</label>
+        <select id="year-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="month-filter">Vista:</label>
+        <select id="month-filter">
+          <option value="ALL">Tutto l'anno (12 Mesi)</option>
+          <option value="0">Gennaio</option>
+          <option value="1">Febbraio</option>
+          <option value="2">Marzo</option>
+          <option value="3">Aprile</option>
+          <option value="4">Maggio</option>
+          <option value="5">Giugno</option>
+          <option value="6">Luglio</option>
+          <option value="7">Agosto</option>
+          <option value="8">Settembre</option>
+          <option value="9">Ottobre</option>
+          <option value="10">Novembre</option>
+          <option value="11">Dicembre</option>
+        </select>
+      </div>
+
+      <button id="btn-add-group" class="btn btn-secondary">+ Gruppo</button>
+      <button id="btn-export" class="btn btn-primary">Esporta Backup</button>
+      <label for="import-file" class="btn btn-secondary file-label">Importa Backup</label>
+      <input type="file" id="import-file" accept=".json" hidden />
+      <button id="btn-print" class="btn btn-outline">Stampa</button>
+      <button id="btn-reset" class="btn btn-danger">Reset Anno</button>
+    </div>
+  </header>
+
+  <section class="legend-bar">
+    <span class="legend-item"><i class="dot dot-ferie"></i> Ferie (F)</span>
+    <span class="legend-item"><i class="dot dot-sabato"></i> Sabato</span>
+    <span class="legend-item"><i class="dot dot-festivo"></i> Domenica / Festività Nazionale</span>
+    <span id="status-msg" class="status-msg"></span>
+  </section>
+
+  <main id="calendar-container" class="calendar-container">
+    <!-- I prospetti mensili vengono generati dinamicamente da app.js -->
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
